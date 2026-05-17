@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: whatsapp-bot-anzlyzer
+    env: node
+    plan: free
+    region: oregon # Puedes cambiarlo por la región más cercana
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0 # Aseguramos que use la misma versión que tú
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: "false"
+      - key: PORT
+        value: 3000
